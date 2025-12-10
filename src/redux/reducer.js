@@ -7,14 +7,23 @@ const initialState = {
   status: STATUS.TURN,
 };
 
-export const reducer = (state = initialState, { type, payload }) => {
-  switch (type) {
+export const reducer = (state = initialState, action) => {
+  switch (action.type) {
     case ACTION_TYPE.SET_FIELD:
-      return { ...state, field: payload };
+      return {
+        ...state,
+        field: action.payload,
+      };
     case ACTION_TYPE.SET_STATUS:
-      return { ...state, status: payload };
+      return {
+        ...state,
+        status: action.payload,
+      };
     case ACTION_TYPE.SET_CURRENT_PLAYER:
-      return { ...state, currentPlayer: payload };
+      return {
+        ...state,
+        currentPlayer: action.payload,
+      };
     case ACTION_TYPE.RESTART_GAME:
       return initialState;
     default:

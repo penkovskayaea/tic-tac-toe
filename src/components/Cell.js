@@ -1,13 +1,15 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { useDispatch, useReduxState } from "../redux/redux-manager";
+import { useDispatch, useSelector } from "react-redux";
 import { checkWinner, checkEmptyCell } from "../utils/gameLogic";
 import { setField, setStatus, setCurrentPlayer } from "../redux/actions";
 import { PLAYER, STATUS } from "../constants";
-import "../assets/styles/cell.css";
+import "../styles/cell.css";
 
 const Cell = ({ index, value }) => {
-  const { status, field, currentPlayer } = useReduxState();
+  const field = useSelector((state) => state.field);
+  const currentPlayer = useSelector((state) => state.currentPlayer);
+  const status = useSelector((state) => state.status);
   const dispatch = useDispatch();
 
   const getDisplayValue = () => {

@@ -1,10 +1,11 @@
 import React from "react";
-import { useReduxState } from "../redux/redux-manager";
+import { useSelector } from "react-redux";
 import { STATUS } from "../constants";
-import "../assets/styles/info.css";
+import "../styles/info.css";
 
 const GameInfo = () => {
-  const { status, currentPlayer } = useReduxState();
+  const status = useSelector((state) => state.status);
+  const currentPlayer = useSelector((state) => state.currentPlayer);
 
   const getStatusMessage = () => {
     if (status === STATUS.WIN) {

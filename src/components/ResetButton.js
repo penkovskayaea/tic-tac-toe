@@ -1,15 +1,15 @@
 import React from "react";
-import { useReduxState, useDispatch } from "../redux/redux-manager";
-import { RESTART_GAME } from "../redux/actions";
+import { useDispatch, useSelector } from "react-redux";
+import { restartGame } from "../redux/actions";
 import { STATUS } from "../constants";
-import "../assets/styles/button.css";
+import "../styles/button.css";
 
 const ResetButton = () => {
-  const { status } = useReduxState();
+  const status = useSelector((state) => state.status);
   const dispatch = useDispatch();
 
   const handleReset = () => {
-    dispatch(RESTART_GAME);
+    dispatch(restartGame());
   };
 
   return (

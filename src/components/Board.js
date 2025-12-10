@@ -1,10 +1,10 @@
 import React from "react";
-import { useReduxState } from "../redux/redux-manager";
+import { useSelector } from "react-redux";
 import Cell from "./Cell";
-import "../assets/styles/board.css";
+import "../styles/board.css";
 
 const Board = () => {
-  const { field } = useReduxState();
+  const field = useSelector((state) => state.field);
 
   return (
     <div className="game-board">

@@ -2,7 +2,7 @@ import React from "react";
 import Board from "./Board";
 import GameInfo from "./GameInfo";
 import ResetButton from "./ResetButton";
-import "../assets/styles/game.css";
+import "../styles/game.css";
 
 const Game = () => {
   return (
