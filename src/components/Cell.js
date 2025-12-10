@@ -1,10 +1,14 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { useTicTacToe } from "../contexts/TicTacToeContext";
+import { useDispatch, useReduxState } from "../redux/redux-manager";
+import { checkWinner, checkEmptyCell } from "../utils/gameLogic";
+import { setField, setStatus, setCurrentPlayer } from "../redux/actions";
+import { PLAYER, STATUS } from "../constants";
 import "../assets/styles/cell.css";
 
 const Cell = ({ index, value }) => {
-  const { makeMove, gameOver, currentPlayer } = useTicTacToe();
+  const { status, field, currentPlayer } = useReduxState();
+  const dispatch = useDispatch();
 
   const getDisplayValue = () => {
     if (value === "X") return "✕";
@@ -13,18 +17,33 @@ const Cell = ({ index, value }) => {
   };
 
   const handleClick = () => {
-    if (!value && !gameOver) {
-      makeMove(index);
+    if (value !== null || status !== STATUS.TURN) {
+      return;
+    }
+
+    const newField = [...field];
+    newField[index] = currentPlayer;
+
+    dispatch(setField(newField));
+
+    if (checkWinner(newField, currentPlayer)) {
+      dispatch(setStatus(STATUS.WIN));
+    } else if (checkEmptyCell(newField)) {
+      const nextPlayer =
+        currentPlayer === PLAYER.CROSS ? PLAYER.NOUGHT : PLAYER.CROSS;
+      dispatch(setCurrentPlayer(nextPlayer));
+    } else {
+      dispatch(setStatus(STATUS.DRAW));
     }
   };
 
   return (
     <button
       className={`cell ${value ? "occupied" : ""} ${
-        gameOver ? "disabled" : ""
+        status !== STATUS.TURN ? "disabled" : ""
       }`}
       onClick={handleClick}
-      disabled={!!value || gameOver}
+      disabled={value !== null || status !== STATUS.TURN}
       aria-label={`Cell ${index + 1}, ${value ? `contains ${value}` : "empty"}`}
     >
       <span className="cell-content">{getDisplayValue()}</span>

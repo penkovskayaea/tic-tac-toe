@@ -1,14 +1,14 @@
 import React from "react";
-import { useTicTacToe } from "../contexts/TicTacToeContext";
+import { useReduxState } from "../redux/redux-manager";
 import Cell from "./Cell";
 import "../assets/styles/board.css";
 
 const Board = () => {
-  const { board } = useTicTacToe();
+  const { field } = useReduxState();
 
   return (
     <div className="game-board">
-      {board.map((cell, index) => (
+      {field.map((cell, index) => (
         <Cell key={index} index={index} value={cell} />
       ))}
     </div>
